@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared Stock Demo – Retail Inventory API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>One stock room, two shops</h1>
+    <p>An online store and a physical store sell from the same shelf. See how the system keeps them from selling the same item twice.</p>
+  </div>
+  <span id="conn" class="pill off">Connecting…</span>
+</header>
+
+<main>
+  <!-- Shared stock -->
+  <section class="card stock-card">
+    <div class="stock-info">
+      <div class="eyebrow">Shared stock room</div>
+      <h2>Vanilla Whey Protein 1kg</h2>
+      <div class="count"><span id="stock">–</span> <small>units left</small></div>
+    </div>
+    <div id="shelf" class="shelf" aria-label="Units on the shelf"></div>
+  </section>
+
+  <!-- What just happened -->
+  <section id="banner" class="banner info">
+    <strong id="banner-title">Ready</strong>
+    <span id="banner-text">Click a Buy button below, or pick a scenario to see how the system protects your stock.</span>
+  </section>
+
+  <!-- Channels -->
+  <section class="channels">
+    <article class="card channel">
+      <div class="ch-head"><span class="ico">🌐</span><div><h3>Online store</h3><p>Customer shops on the website</p></div></div>
+      <button id="buy-web" class="primary">Buy 1 unit</button>
+      <div id="status-web" class="ch-status">No sales yet</div>
+    </article>
+    <article class="card channel">
+      <div class="ch-head"><span class="ico">🏬</span><div><h3>Physical store</h3><p>Customer pays at the till (POS)</p></div></div>
+      <button id="buy-pos" class="primary">Buy 1 unit</button>
+      <div id="status-pos" class="ch-status">No sales yet</div>
+    </article>
+  </section>
+
+  <!-- Scenarios -->
+  <section class="card">
+    <h2>Try a scenario</h2>
+    <div class="scenarios">
+      <div class="scn">
+        <h4>The last-item race</h4>
+        <p>Leaves 1 unit, then both shops try to sell it at the same instant. Only one can win.</p>
+        <button id="run-both">Start the race</button>
+      </div>
+      <div class="scn">
+        <h4>Double-click mistake</h4>
+        <p>Re-sends the last successful order, like a customer pressing “Pay” twice. They must not be charged twice.</p>
+        <button id="retry" disabled>Send it again</button>
+      </div>
+      <div class="scn">
+        <h4>Wrong product code</h4>
+        <p>The till scans a code the system doesn’t know. The sale should be refused and stock left alone.</p>
+        <button id="bad-code">Scan a bad code</button>
+      </div>
+      <div class="scn">
+        <h4>Refill the shelf</h4>
+        <p>Put 5 units back in stock so you can keep experimenting.</p>
+        <button id="reset" class="ghost">Restock to 5</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity -->
+  <section class="card">
+    <h2>Live activity <small class="hint">updates instantly, even from other browser tabs</small></h2>
+    <ul id="feed" class="feed"><li class="empty">Nothing yet. Make a purchase to see it appear here.</li></ul>
+  </section>
+
+  <!-- How it works -->
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Both shops ask one system.</b> Neither shop touches the stock directly. Every sale goes through the inventory API.</li>
+      <li><b>The system checks, then takes one unit, in a single step.</b> If the shelf is empty the sale is refused, so two shops can never grab the same last item.</li>
+      <li><b>Every order has an ID.</b> If the same ID arrives twice, the system replies with the original answer instead of selling again.</li>
+    </ol>
+  </section>
+
+  <details class="card tech">
+    <summary>Technical details (order ledger and raw API responses)</summary>
+    <h3>Order ledger</h3>
+    <table>
+      <thead><tr><th>Order ID</th><th>Channel</th><th>Product code</th><th>Internal SKU</th><th>Outcome</th></tr></thead>
+      <tbody id="ledger"><tr><td colspan="5" class="empty">No orders yet</td></tr></tbody>
+    </table>
+    <h3>Last API responses</h3>
+    <pre id="log">–</pre>
+  </details>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
