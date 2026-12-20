@@ -2,6 +2,8 @@
 
 A prototype showing how a central inventory API stops a web store and a physical POS from overselling the same stock. Channels and data are simulated; there is no live Shopify or QAD connection.
 
+**Live demo:** https://haziq777.github.io/retail-inventory-api-integration/ (an in-browser simulation of the same stock rules, built for GitHub Pages; the real Python + SQLite server is in this repo).
+
 ## Run
 ```
 python3 app.py
@@ -40,6 +42,12 @@ python3 -I -m unittest discover -s tests -v
 | Duplicate request | No second deduction |
 | Wrong product code | Rejected (404) |
 | Repeated failed order | Original rejection returned |
+
+## Repo layout
+- `app.py`, `server.py`, `inventory.py`: the real Python services and SQLite logic
+- `static/`: dashboard served by the Python API
+- `docs/`: browser-only demo published with GitHub Pages (`engine.js` ports the stock rules to JavaScript)
+- `tests/`: Python integration tests
 
 ## Roadmap
 Postman collection, Microsoft Fabric, Power BI dashboard, business requirements document, GitHub deployment.
